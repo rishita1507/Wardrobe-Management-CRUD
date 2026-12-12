@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wardrobe</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="header mb-4">
+        <h2>👗 My Wardrobe</h2>
+        <p>Organize your style, one outfit at a time!</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <i class="fa-solid fa-shirt"></i>
+                <h5>Total Clothes</h5>
+                <h3 id="totalClothes">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <i class="fa-solid fa-heart"></i>
+                <h5>Favorite Clothes</h5>
+                <h3 id="totalFavorite">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <i class="fa-solid fa-tags"></i>
+                <h5>Total Value</h5>
+                <h3 id="totalValue">₹0</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Clothes Form -->
+    <div class="form-card mb-4">
+
+        <h4><i class="fa-solid fa-plus-circle"></i> Add Your Clothes</h4>
+
+        <form id="wardrobeForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label>Clothes Name</label>
+                    <input type="text" class="form-control" id="clothesName" placeholder="Enter clothes name" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Price (₹)</label>
+                    <input type="number" class="form-control" id="clothesPrice" placeholder="Enter price" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Size</label>
+                    <select class="form-select" id="clothesSize" required>
+                        <option value="">Select Size</option>
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Color</label>
+                    <input type="text" class="form-control" id="clothesColor" placeholder="Enter color" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Clothes Type</label>
+                    <select class="form-select" id="clothesType" required>
+                        <option value="">Select Type</option>
+                        <option>Topwear</option>
+                        <option>Bottomwear</option>
+                        <option>Ethnic Wear</option>
+                        <option>Western Wear</option>
+                        <option>Footwear</option>
+                        <option>Accessories</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12">
+                    <label>Clothes Image URL</label>
+                    <input type="text" class="form-control" id="clothesImg" placeholder="Paste image URL" required>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="isFavorite">
+                        <label class="form-check-label" for="isFavorite">
+                            <i class="fa-solid fa-heart"></i> Add to Favorites
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="add-btn" id="submitBtn">
+                        <i class="fa-solid fa-plus"></i> Add Clothes
+                    </button>
+                    <button type="button" class="add-btn d-none" id="updateBtn">
+                        <i class="fa-solid fa-plus"></i> update
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Clothes Collection -->
+    <div class="wardrobe-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <h4>👚 My Clothes Collection</h4>
+
+            <input type="text" class="form-control search-box" id="searchClothes" placeholder="Search clothes...">
+        </div>
+
+        <!-- Cards will display here -->
+        <div class="row g-4" id="wardrobeContainer">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./assets/js/app.js"></script>
+
+</body>
+</html>
